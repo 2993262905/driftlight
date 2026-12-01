@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拾光孤岛 · Driftlight</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: dark; }
+  html, body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: #0d1218;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body { font-family: "Palatino Linotype", "Songti SC", "STSong", "SimSun", serif; }
+  #game {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: none;
+    touch-action: none;
+  }
+  /* 载入时的占位：脚本一跑起来就淡出 */
+  #boot {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at 50% 42%, #1d2b33 0%, #0b1116 70%);
+    color: #e9dcc0;
+    transition: opacity 700ms ease;
+    pointer-events: none;
+  }
+  #boot.gone { opacity: 0; }
+  #boot .mark { text-align: center; letter-spacing: 0.34em; }
+  #boot .mark b { display: block; font-size: 30px; letter-spacing: 0.2em; font-weight: 700; margin-bottom: 10px; }
+  #boot .mark span { font-size: 10px; color: rgba(233,220,192,0.55); letter-spacing: 0.5em; }
+  #boot .line {
+    width: 132px; height: 1px; margin: 18px auto 0;
+    background: linear-gradient(90deg, transparent, rgba(226,184,106,0.7), transparent);
+  }
+  /* 读屏器专用状态行 */
+  #status {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+  }
+  noscript { position: fixed; inset: 0; display: grid; place-items: center; color: #e9dcc0; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="拾光孤岛：白天在岛上采集漂流物，夜里点火堆抵御潮影，最后点亮信标等待救援"></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="boot"><div class="mark"><b>拾光孤岛</b><span>DRIFTLIGHT</span><div class="line"></div></div></div>
+<noscript>这个游戏需要开启 JavaScript 才能运行。</noscript>
+<script type="module" src="./src/main.js"></script>
+<script>
+  // 主模块加载完（或出错）后撤掉载入画面，别让玩家卡在一张黑屏上
+  const hideBoot = () => document.getElementById('boot')?.classList.add('gone');
+  if (location.protocol === 'file:') {
+    // Chrome 会用 CORS 拦掉 file:// 下的 ES 模块，与其留一张黑屏，不如说清楚怎么开
+    const boot = document.getElementById('boot');
+    if (boot) {
+      boot.innerHTML =
+        '<div class="mark" style="letter-spacing:0">' +
+        '<b>还差一步</b>' +
+        '<span style="letter-spacing:0.08em;line-height:2.1;font-size:12px">' +
+        '浏览器不允许 file:// 页面加载模块脚本<br>' +
+        '在仓库根目录运行 <code>node serve.ts</code><br>' +
+        '再打开 <code>http://localhost:8080</code>' +
+        '</span></div>';
+      boot.classList.remove('gone');
+    }
+  } else {
+    window.addEventListener('load', () => setTimeout(hideBoot, 260));
+    setTimeout(hideBoot, 2600);
+  }
+</script>
+</body>
+</html>

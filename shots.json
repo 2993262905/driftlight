@@ -1,0 +1,6 @@
+[
+  { "name": "1-island.jpg", "query": "?shot=day&seed=1", "note": "白天 · 沙滩营地：角色、血量/饥饿、背包与采集到的浮木" },
+  { "name": "2-night.jpg", "query": "?shot=night&seed=1", "note": "夜里 · 守火：篝火照明、木墙防线、三只潮影" },
+  { "name": "3-build.jpg", "query": "?shot=build&seed=1", "note": "建造 · 木墙预览：半透明幽灵结构与材料校验" },
+  { "name": "4-beacon.jpg", "query": "?shot=beacon&seed=1", "note": "终局 · 点燃信标：石塔光柱，守到天亮" }
+]
